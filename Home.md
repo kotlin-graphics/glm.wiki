@@ -5,3 +5,4 @@
 ---
 ## Contents
 - [0. Licenses](../0.-Licenses)
++ [1. Getting started](../1.-Getting-started)
