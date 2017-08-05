@@ -5,4 +5,6 @@
 ---
 ## Contents
 - [0. Licenses](../0.-Licenses)
-+ [1. Getting started](../1.-Getting-started)
+- [1. Getting started](../1.-Getting-started)
+- [2. Swizzling](../2.-Swizzling)
+- [3. Extensions](../3.-Extensions)
