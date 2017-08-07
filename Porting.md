@@ -31,8 +31,13 @@ val a = Vec2(0, 1)
 val b = Vec2(2)
 val c = a + b
 ``` 
+```java
+Vec2 a = new Vec2(0, 1);
+Vec2 b = new Vec2(2);
+Vec2 c = a.plus(b)
+``` 
 
-`a + b` will be translated to `a.plus(b)`. `a` and `b` won't be modified by the addition and a new instance will be assigned to the variable `c`.
+`a` and `b` won't be modified by the addition and a new instance will be assigned to the variable `c`.
 
 On contrary, in this case:
 
@@ -41,20 +46,31 @@ val a = Vec2(0, 1)
 val b = Vec2(2)
 a plus_ b
 ``` 
+```java
+Vec2 a = new Vec2(0, 1);
+Vec2 b = Vec2(2);
+a.plus_(b)
+``` 
 the result of the addition will be saved into the receiver object `a`, modifying it. You can think of `plus_` as `+=`.
 
 There are a couple of reasons for this design:
 
 - coherence with the [kotlin convention](https://kotlinlang.org/docs/reference/operator-overloading.html), that indicates to create a new instance with operator overloading
-- it makes the code less error prone, in the worst case scenario, if it wasn't intended to be like that, you'll "waste" an allocation, but there won't be any logic bug. Thus, if you want to avoid a new allocation and save the result into the receiver object, you can have it, but you have to ask for it explicitly, and it does not appear out of the blue.
-- it makes the code easier to read
+- it makes the code less error prone, in the worst case scenario, if it wasn't intended to be like that, you'll "waste" an allocation, but there won't be any logic bug, your program won't crash or behave abnormally. 
+Thus, if you want to avoid a new allocation and save the result into the receiver object, you can have it, but you have to ask for it explicitly, and it does not appear out of the blue.
+- it makes the code easier and natural to read
 
-All of them return the result object (`Vec2` in this case) in order to give you the possibility to concatenate multiple operations in cascade.
+Normally, the resulting object is always returned, (`Vec2` in this case) in order to give the possibility to concatenate multiple operations in cascade.
 
-The `glm` class contains all the possible calls. However to improve usability, each vec/mat class have in its own some additional functions (they will refer always to the `glm` ones though).
+All the operational calls are contained under the Companion object of the given class, that means `Vec2.plus(..)` for Kotlin, `Vec2.Companion.plus(..)` for Java.
+However, to improve usability, each vec/mat class have its own functions (they will refer always to the static ones though).
 
-Therefore, similarly, if we have a `Vec2 v` and if we want to add `2`, we simply call `v.add(2)`. If we want the result to be saved on v, like `v+= 2`, otherwise `Vec2 a = v.add_(2)` and we save the result in `a`.
+Note that binary operations involving a scalar are obviously supported, but if you want to perform `1f - Vec2(3f, 4f)`, in Kotlin you can type: 
 
-However, binary operations involving a scalar in the first place can, off course, only be called by `Glm`, so if you want do `1.0f - v`, you shall call `Glm.sub(1.0f, v)`.
+`val a = 1f - Vec2(3f, 4f)`
+
+in Java:
+
+`Vec2 a = Vec2.Companion.minus(1f, new Vec2(3f, 4f));`
 
 Since java transforms `byte` and `short` value to `int` before doing any operation, we provide the same for classes involving those type, signed or unsigned.
